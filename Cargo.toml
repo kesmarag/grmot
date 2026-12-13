@@ -1,27 +1,35 @@
 [package]
 name = "grmot"
-version = "0.9.0"
+version = "2.2.0"
 authors = ["Costas Smaragdakis <kesmarag@gmail.com>"]
-edition = "2018"
-
-[dependencies]
-num="0.4.0"
-rayon="1.5.1"
-ndarray = {version = "0.15.0", features = ["rayon"]}
-pyo3 = { version = "0.17.1", features = ["extension-module"] }
-rustfft="6.0.1"
-nalgebra = "0.30.0"
-# mimalloc = { version = "*", default-features = false }
+edition = "2021"
+description = "GRMOT - strong ground motion simulation with the 3D discrete wavenumber method"
+license = "GPL-3.0-only"
+repository = "https://github.com/kesmarag/grmot"
+# the web app (webapp/) is not part of the Rust / Python package
+exclude = ["webapp/", "images/", "examples/"]
 
 [lib]
-name = "grmot"
-crate-type = ["cdylib"]
+# The compiled extension is imported in Python as `grmot._core`.
+name = "_core"
+crate-type = ["cdylib", "rlib"]
 
-[profile.dev]
-opt-level = 2
+[dependencies]
+num-complex = "0.4"
+rayon = "1.10"
+rustfft = "6.2"
+# abi3: one wheel works on every CPython >= 3.9 (no per-version builds).
+# Python bindings: optional, on by default (maturin builds them).  The web app
+# uses the crate with `default-features = false`.
+pyo3 = { version = "0.25", features = ["extension-module", "abi3-py39", "num-complex"], optional = true }
+
+[features]
+default = ["python"]
+python = ["dep:pyo3"]
 
 [profile.release]
 opt-level = 3
 lto = "fat"
 codegen-units = 1
-panic = "abort"
+# NOTE: do not use panic = "abort": PyO3 turns Rust panics into Python
+# exceptions, while "abort" would kill the whole Python interpreter.

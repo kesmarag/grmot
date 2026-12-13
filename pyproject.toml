@@ -1,11 +1,38 @@
 [build-system]
-requires = ["maturin>=0.14,<1.0"]
+requires = ["maturin>=1.5,<2.0"]
 build-backend = "maturin"
 
 [project]
 name = "grmot"
-version = "0.9.0"
-description = "GRMOT -- Strong Ground Motion Library"
+version = "2.2.0"
+description = "GRMOT - strong ground motion simulation with the 3D discrete wavenumber method"
+readme = "README.md"
 authors = [{ name = "Costas Smaragdakis", email = "kesmarag@aegean.gr" }]
-license = { text = "GPL-v3" }
-dependencies = ["pyproj","numpy","scipy"] 
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21", "scipy>=1.7", "pyproj>=3.0"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "matplotlib"]
+
+[project.urls]
+Repository = "https://github.com/kesmarag/grmot"
+DOI = "https://doi.org/10.5281/zenodo.14900909"
+
+[tool.maturin]
+# Mixed Rust/Python project: Python sources live in ./grmot and the compiled
+# Rust extension is installed as grmot._core
+module-name = "grmot._core"
+python-source = "."
+features = ["pyo3/extension-module"]
+# the web app (webapp/) is not part of the Python package
+exclude = ["webapp/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

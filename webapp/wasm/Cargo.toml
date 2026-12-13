@@ -1,0 +1,22 @@
+[package]
+name = "grmot_wasm"
+version = "2.2.0"
+authors = ["Costas Smaragdakis <kesmarag@gmail.com>"]
+edition = "2021"
+description = "GRMOT compiled to WebAssembly for the GRMOT web app"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# the GRMOT core of this repository (../../src), without the Python bindings
+grmot = { path = "../..", default-features = false }
+num-complex = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"

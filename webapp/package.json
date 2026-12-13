@@ -1,0 +1,12 @@
+{
+  "name": "grmot-webapp",
+  "version": "2.2.0",
+  "private": true,
+  "description": "GRMOT web app: strong ground motion scenarios computed in the browser",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test_core.mjs && node tests/test_scenario.mjs",
+    "serve": "./serve.sh"
+  }
+}

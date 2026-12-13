@@ -1,0 +1,11 @@
+# GRMOT web app (static site, computations in the browser).
+#   podman compose -f webapp/compose.yaml up -d      (or docker compose)
+services:
+  grmot-webapp:
+    image: grmot-webapp
+    build:
+      context: ..
+      dockerfile: webapp/Dockerfile
+    ports:
+      - "8000:80"
+    restart: always

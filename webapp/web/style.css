@@ -1,0 +1,137 @@
+/* grmot-webapp. Colours and font of https://users.ntua.gr/smaragdakis/ (global.css,
+   light theme): accent / accent-sec / smaragd, Inter. */
+[hidden] { display: none !important; }
+
+@font-face { font-family: InterVariable; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(vendor/inter/inter-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: InterVariable; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(vendor/inter/inter-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: InterVariable; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(vendor/inter/inter-greek-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+
+/* ---- palette (from the site) */
+:root {
+  --background: #ffffff; --foreground: #000000;
+  --accent: #005e8b; --accent-sec: #8f0075; --smaragd: #531ab6; --gold: #624416;
+  --muted: #ecfdf5; --border: #999999;
+  /* derived */
+  --panel: #ffffff; --sub: #555b66; --line: #d4d4d4; --line-soft: #ececec; --on-accent: #ffffff;
+  --field: #ffffff; --field-off: #f4f4f5; --hover: #e6f2f8; --sel: #d9ecf5;
+  --warn-ink: var(--gold); --warn-bg: #fbf3e4; --ok: #0f766e; --err: #b3261e; --shadow: #0000002a;
+}
+
+:root { font-family: InterVariable, "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px;
+  color: var(--foreground); scrollbar-color: var(--line) transparent; }
+* { box-sizing: border-box; }
+*:focus-visible { outline: 2px dashed var(--accent); outline-offset: 1px; }
+::selection { background: color-mix(in srgb, var(--accent) 75%, transparent); color: var(--background); }
+html, body { margin: 0; height: 100%; background: var(--background); color: var(--foreground); }
+b, strong { color: var(--smaragd); font-weight: 600; }
+a { color: var(--accent); }
+#app { display: flex; height: 100vh; }
+#side { width: 410px; min-width: 340px; display: flex; flex-direction: column; background: var(--panel);
+  border-right: 1px solid var(--border); }
+header { padding: 14px 18px 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.brand { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; color: var(--accent); }
+.brand span { color: var(--accent-sec); }
+.sub { color: var(--sub); font-size: 12px; }
+#tabs { display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+#tabs button { flex: 1; border: 0; background: none; padding: 9px 4px; font: inherit; color: var(--sub);
+  border-bottom: 2px solid transparent; cursor: pointer; }
+#tabs button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.tab { display: none; padding: 14px 18px; overflow-y: auto; flex: 1; }
+.tab.active { display: block; }
+label { display: block; font-size: 12px; color: var(--sub); margin: 6px 0; }
+label.inline { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); font-size: 13px; }
+input[type=number], input[type=text], select, textarea { display: block; width: 100%; margin-top: 3px; padding: 6px 8px;
+  border: 1px solid var(--line); border-radius: 6px; font: inherit; color: var(--foreground); background: var(--field); }
+input:disabled { background: var(--field-off); color: var(--sub); }
+input[type=range], input[type=checkbox] { accent-color: var(--accent); }
+input[type=range] { width: 100%; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 0 8px; align-items: end; }
+.row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+button, .btn { font: inherit; border-radius: 6px; padding: 7px 12px; cursor: pointer; border: 1px solid transparent;
+  text-decoration: none; display: inline-block; }
+button:disabled { cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; height: 34px; margin: 6px 0; }
+button.primary:disabled { background: var(--line); color: var(--sub); }
+button.danger { background: none; border-color: var(--err); color: var(--err); font-weight: 600; height: 34px; margin: 6px 0; }
+button.secondary, .btn.secondary { background: var(--field); border-color: var(--line); color: var(--foreground); }
+button.secondary:hover, .btn.secondary:hover { border-color: var(--accent); }
+button.secondary.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button.link, label.link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 12px;
+  display: inline; margin: 0; }
+.hint { color: var(--sub); margin-top: 0; }
+.small { font-size: 12px; color: var(--sub); }
+.muted { color: var(--sub); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0;
+  background: color-mix(in srgb, var(--muted) 55%, var(--panel)); }
+.card h4 { margin: 0 0 4px; font-size: 14px; color: var(--accent-sec); font-weight: 500; }
+.card .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; font-weight: 600;
+  background: color-mix(in srgb, var(--accent-sec) 14%, transparent); color: var(--accent-sec); }
+.warn { color: var(--warn-ink); background: var(--warn-bg); border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0; }
+.tbl th { text-align: left; color: var(--sub); font-weight: 500; border-bottom: 1px solid var(--line); padding: 4px; }
+.tbl td { border-bottom: 1px solid var(--line-soft); padding: 3px 4px; }
+.tbl input { margin: 0; padding: 3px 5px; }
+#res-table tbody tr { cursor: pointer; }
+#res-table tbody tr:hover, #runs-table tbody tr:hover { background: var(--hover); }
+#st-list { list-style: none; padding: 0; margin: 6px 0; }
+#st-list li { display: flex; gap: 6px; align-items: center; padding: 3px 0; border-bottom: 1px solid var(--line-soft); }
+#st-list li input { margin: 0; padding: 3px 6px; }
+#st-list li .coords { font-size: 11px; color: var(--sub); white-space: nowrap; }
+textarea { font-family: ui-monospace, monospace; font-size: 12px; }
+#runbar { border-top: 1px solid var(--line); padding: 8px 18px 12px; background: color-mix(in srgb, var(--muted) 55%, var(--panel)); }
+#estimate { min-height: 32px; margin-top: 2px; line-height: 1.45; }
+#progress { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; }
+#progress .bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+#progress .bar div { height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+#msg.err { color: var(--err); }
+#msg.ok { color: var(--ok); }
+#credit { font-size: 11px; color: var(--sub); margin-top: 4px; }
+main { flex: 1; position: relative; }
+#map { position: absolute; inset: 0; background: var(--muted); }
+#mode-banner { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 20px; font-size: 13px;
+  box-shadow: 0 2px 8px var(--shadow); }
+#legend { position: absolute; bottom: 24px; left: 12px; z-index: 1000; background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+#legend .ramp { width: 180px; height: 10px; border-radius: 3px; margin: 4px 0; }
+#legend .lbl { display: flex; justify-content: space-between; color: var(--sub); }
+#traces { position: absolute; right: 12px; bottom: 12px; width: min(640px, 60%); height: 430px; z-index: 1000;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px var(--shadow);
+  display: flex; flex-direction: column; }
+.traces-head { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.traces-head b { color: var(--accent); }
+#traces-plot { flex: 1; }
+.plot-small { height: 260px; }
+.leaflet-container { font-family: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--foreground); }
+.leaflet-popup-content { font-size: 12px; min-width: 220px; }
+.leaflet-popup-content table td { padding: 1px 6px 1px 0; }
+.leaflet-popup-content button { margin-top: 6px; background: var(--accent); color: var(--on-accent); border: 0; }
+.leaflet-bar a, .leaflet-control-layers { background: var(--panel); color: var(--foreground); }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--panel) 80%, transparent) !important; color: var(--sub); }
+.st-marker { background: var(--accent-sec); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px var(--accent-sec); }
+.st-label { background: none; border: 0; box-shadow: none; font-weight: 600; color: var(--accent-sec); font-size: 11px;
+  text-shadow: 0 0 3px var(--background), 0 0 3px var(--background); }
+.st-label::before { display: none; }
+.hypo-marker { color: var(--accent-sec); font-size: 20px; line-height: 20px; text-shadow: 0 0 3px #fff; }
+.pt-marker { background: var(--foreground); border: 2px solid var(--background); border-radius: 50%; }
+.ab-label span { font-weight: 700; color: var(--accent); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+
+/* recent runs */
+.runs-scroll { max-height: 150px; overflow-y: auto; margin-top: 4px; }
+#runs-table td { cursor: pointer; white-space: nowrap; }
+#runs-table td:nth-child(2) { white-space: normal; }
+#runs-table tr.sel td { background: var(--sel); }
+#runs-table .st-error { color: var(--err); }
+#runs-table .st-running { color: var(--gold); }
+#grid-ctl label.inline { display: flex; margin: 4px 0; }
+#grid-ctl select { width: auto; flex: 1; margin: 0; }

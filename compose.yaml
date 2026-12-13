@@ -1,0 +1,16 @@
+services:
+  grmot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MARCH: x86-64-v2     # see podman_build.sh for the choices
+    image: grmot
+    container_name: grmot_dev
+    # The ':z' flag handles Podman SELinux securely and is safely ignored by standard Docker.
+    volumes:
+      - ./workspace:/workspace:z
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: /bin/bash

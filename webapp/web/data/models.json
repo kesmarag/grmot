@@ -1,0 +1,218 @@
+{
+ "novotny2001": {
+  "name": "Novotny et al. (2001) - western Greece / Aegean (model MF)",
+  "reference": "Novotny, O., Zahradnik, J. & Tselentis, G-A. (2001). Northwestern Turkey earthquakes and the crustal structure inferred from surface waves observed in western Greece. BSSA 91(4), 875-879. Table 2; Vs = Vp/1.78; density from Brocher (2005).",
+  "layers": [
+   [
+    1,
+    2.31,
+    1.3,
+    2.03
+   ],
+   [
+    1,
+    4.27,
+    2.4,
+    2.431
+   ],
+   [
+    3,
+    5.52,
+    3.1,
+    2.622
+   ],
+   [
+    11,
+    6.23,
+    3.5,
+    2.768
+   ],
+   [
+    17,
+    6.41,
+    3.6,
+    2.811
+   ],
+   [
+    0.0,
+    8.37,
+    4.7,
+    3.426
+   ]
+  ]
+ },
+ "papazachos2001": {
+  "name": "Papazachos et al. (2001) - Athens / central Greece",
+  "reference": "Papazachos, C.B., Karakostas, B.G., Karakaisis, G.F. & Papaioannou, Ch.A. (2001). The Athens 1999 mainshock (Mw=5.9) and the evolution of its aftershock sequence. Bull. Geol. Soc. Greece 34(4), 1581-1586. Table 1; density from Brocher (2005).",
+  "layers": [
+   [
+    0.9,
+    3.0,
+    1.69,
+    2.224
+   ],
+   [
+    5.1,
+    5.5,
+    3.09,
+    2.618
+   ],
+   [
+    9,
+    6.0,
+    3.37,
+    2.717
+   ],
+   [
+    16,
+    6.5,
+    3.65,
+    2.833
+   ],
+   [
+    0.0,
+    7.9,
+    4.44,
+    3.256
+   ]
+  ]
+ },
+ "noble2025": {
+  "name": "Noble et al. (2025) - western Corinth rift",
+  "reference": "Noble, M., Gesret, A., Lyon-Caen, H. & Deschamps, A. (2025). A new 1D Vp and Vs velocity model of the western Rift of Corinth, Greece. arXiv:2506.16222, Table 1 (gradients sampled in 0.5 km layers); density from Brocher (2005).",
+  "layers": [
+   [
+    2.0,
+    4.25,
+    2.3,
+    2.428
+   ],
+   [
+    0.5,
+    4.3937,
+    2.4,
+    2.448
+   ],
+   [
+    0.5,
+    4.6813,
+    2.58,
+    2.488
+   ],
+   [
+    0.5,
+    4.9688,
+    2.76,
+    2.53
+   ],
+   [
+    0.5,
+    5.2562,
+    2.94,
+    2.576
+   ],
+   [
+    0.5,
+    5.4813,
+    3.0725,
+    2.615
+   ],
+   [
+    0.5,
+    5.6438,
+    3.1575,
+    2.645
+   ],
+   [
+    0.5,
+    5.8063,
+    3.2425,
+    2.676
+   ],
+   [
+    0.5,
+    5.9688,
+    3.3275,
+    2.71
+   ],
+   [
+    0.5,
+    6.0812,
+    3.39,
+    2.734
+   ],
+   [
+    0.5,
+    6.1437,
+    3.43,
+    2.748
+   ],
+   [
+    0.5,
+    6.2062,
+    3.47,
+    2.762
+   ],
+   [
+    0.5,
+    6.2687,
+    3.51,
+    2.777
+   ],
+   [
+    7,
+    6.3,
+    3.53,
+    2.784
+   ],
+   [
+    15,
+    6.5,
+    3.67,
+    2.833
+   ],
+   [
+    0.0,
+    7.0,
+    3.96,
+    2.968
+   ]
+  ]
+ },
+ "samos_grmot": {
+  "name": "GRMOT Samos example (3 media)",
+  "reference": "Medium of the Samos example in the GRMOT README.",
+  "layers": [
+   [
+    0.5,
+    3.7,
+    2.25,
+    2.4
+   ],
+   [
+    0.5,
+    4.6,
+    2.7,
+    2.5
+   ],
+   [
+    0.0,
+    5.4,
+    3.2,
+    2.6
+   ]
+  ]
+ },
+ "halfspace": {
+  "name": "Homogeneous half-space (generic crust)",
+  "reference": "Vp = 6.0 km/s, Vp/Vs = 1.73, density from Brocher (2005).",
+  "layers": [
+   [
+    0.0,
+    6.0,
+    3.47,
+    2.717
+   ]
+  ]
+ }
+}

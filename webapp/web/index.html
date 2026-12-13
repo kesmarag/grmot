@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRMOT web app - strong ground motion scenarios in the browser</title>
+<meta name="description" content="Kinematic earthquake scenarios for Greece with GRMOT (3D discrete wavenumber method), computed in the browser.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header>
+      <div>
+        <div class="brand">grmot<span>-webapp</span></div>
+        <div class="sub">strong ground motion scenarios with GRMOT, computed in your browser</div>
+      </div>
+    </header>
+    <nav id="tabs">
+      <button data-tab="fault" class="active">Fault</button>
+      <button data-tab="rupture">Rupture</button>
+      <button data-tab="model">Model</button>
+      <button data-tab="stations">Stations</button>
+      <button data-tab="results">Results</button>
+    </nav>
+
+    <section id="tab-fault" class="tab active">
+      <p class="hint">Pick a <b>GreDaSS</b> source on the map (click on it) or draw your own fault.</p>
+      <div class="row">
+        <button id="btn-draw" class="secondary">Draw a fault (2 clicks)</button>
+      </div>
+      <div id="fault-source" class="card muted">No fault selected.</div>
+      <div class="grid2">
+        <label>Strike (°)<input id="f-strike" type="number" disabled></label>
+        <label>Length (km)<input id="f-length" type="number" disabled></label>
+        <label>Dip (°)<input id="f-dip" type="number" min="1" max="90" step="1"></label>
+        <label>Rake (°)<input id="f-rake" type="number" min="-180" max="360" step="1"></label>
+        <label>Top depth (km)<input id="f-top" type="number" min="0" step="0.1"></label>
+        <label>Down-dip width (km)<input id="f-width" type="number" min="0.1" step="0.1"></label>
+      </div>
+      <p class="small">The upper edge goes from A to B (strike direction); the fault dips to its right.
+      <button id="btn-flip" class="link">Swap A↔B</button></p>
+    </section>
+
+    <section id="tab-rupture" class="tab">
+      <div class="grid2">
+        <label>Mw<input id="r-mw" type="number" min="3" max="9" step="0.1" value="6.5"></label>
+        <label>Slip distribution
+          <select id="r-slip"><option value="uniform">Uniform</option><option value="elliptical">Elliptical</option></select></label>
+        <label>Rise time (s)<input id="r-rise" type="number" min="0.05" step="0.05" placeholder="automatic"></label>
+        <label>Rupture velocity (km/s)<input id="r-vr" type="number" min="0.5" step="0.1" placeholder="automatic"></label>
+      </div>
+      <label>Hypocentre along strike (A → B): <span id="r-along-v"></span>
+        <input id="r-along" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+      <label>Hypocentre down dip (top → bottom): <span id="r-down-v"></span>
+        <input id="r-down" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+      <p class="small">Automatic: rise time from Somerville et al. (1999), rupture velocity 0.8·Vs at the hypocentre depth. Slip is scaled so that M0 = Σ μ·A·D gives Mw (μ of each layer).</p>
+    </section>
+
+    <section id="tab-model" class="tab">
+      <label>Velocity model<select id="m-select"></select></label>
+      <p id="m-ref" class="small"></p>
+      <table id="m-table" class="tbl">
+        <thead><tr><th>h (km)</th><th>Vp</th><th>Vs</th><th>ρ</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row"><button id="m-add" class="secondary">+ layer</button>
+        <span class="small">Last row = half-space (h ignored). km, km/s, g/cm³.</span></div>
+      <div id="m-plot" class="plot-small"></div>
+    </section>
+
+    <section id="tab-stations" class="tab">
+      <div class="row">
+        <button id="btn-stations" class="secondary">Add stations by clicking</button>
+        <button id="btn-clear-st" class="link">Remove all</button>
+      </div>
+      <ul id="st-list"></ul>
+      <details>
+        <summary>Import from text (name, lat, lon)</summary>
+        <textarea id="st-text" rows="4" placeholder="KRL, 37.7916, 26.7048"></textarea>
+        <button id="st-import" class="secondary">Import</button>
+      </details>
+      <div class="card">
+        <label class="inline"><input id="g-on" type="checkbox"> Map on a grid of points</label>
+        <div class="grid2">
+          <label>Points per side<input id="g-n" type="number" min="3" max="41" value="15"></label>
+          <label>Margin (km)<input id="g-margin" type="number" min="0" step="1" value="15"></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-results" class="tab">
+      <div id="res-empty" class="muted">No results yet.</div>
+      <div id="runs" class="card" hidden>
+        <b>Recent runs</b> <span class="small muted">(in this browser tab; click to open)</span>
+        <div class="runs-scroll"><table class="tbl" id="runs-table"><tbody></tbody></table></div>
+      </div>
+      <div id="res-body" hidden>
+        <div class="row">
+          <label class="inline">Quantity
+            <select id="res-q"><option value="d" selected>Displacement</option><option value="v">Velocity</option><option value="a">Acceleration</option></select></label>
+          <button id="res-dl" class="secondary">Download (zip)</button>
+        </div>
+        <table class="tbl" id="res-table"><thead><tr><th>Station</th><th>Rrup</th><th>PGA (g)</th><th>PGV (cm/s)</th><th>PGD (cm)</th><th>Static (cm)</th></tr></thead><tbody></tbody></table>
+        <p class="small">Horizontal values (N–E vector). Static: horizontal / vertical (+ up). Click a row for the waveforms.</p>
+        <div id="grid-ctl" hidden class="card">
+          <label class="inline">Grid map
+            <select id="grid-q"><option value="static_z" selected>Static displacement (vertical + arrows)</option><option value="pgd_h">Horizontal PGD</option><option value="pgv_h">Horizontal PGV</option><option value="pga_h">Horizontal PGA</option></select></label>
+          <label class="inline"><input id="grid-arrows" type="checkbox" checked> Arrows: static horizontal displacement</label>
+        </div>
+      </div>
+    </section>
+
+    <footer id="runbar">
+      <div class="grid3">
+        <label>fmax (Hz)<select id="n-fmax"><option>0.5</option><option selected>1</option><option>2</option><option>3</option></select></label>
+        <label>Quality<select id="n-q"><option value="fast" selected>fast</option><option value="normal">normal</option><option value="fine">fine</option></select></label>
+        <div><button id="btn-run" class="primary" disabled style="width:100%">Run</button>
+          <button id="btn-cancel" class="danger" hidden style="width:100%">Cancel</button></div>
+      </div>
+      <div id="estimate" class="small muted">—</div>
+      <div id="progress" hidden><div class="bar"><div></div></div><span></span></div>
+      <div id="msg" class="small"></div>
+      <div class="row small">
+        <button id="btn-save" class="link">Save scenario</button>
+        <label class="link">Load scenario<input id="file-load" type="file" accept=".json" hidden></label>
+      </div>
+      <div id="credit"><a href="https://users.ntua.gr/smaragdakis/" target="_blank" rel="noopener">GRMOT</a> © Costas Smaragdakis ·
+        faults: <a href="https://doi.org/10.15160/unife/gredass/0300" target="_blank" rel="noopener">GreDaSS 3.0.0</a> (CC BY 4.0)</div>
+    </footer>
+  </aside>
+
+  <main>
+    <div id="map"></div>
+    <div id="mode-banner" hidden></div>
+    <div id="legend" hidden></div>
+    <div id="traces" hidden>
+      <div class="traces-head"><b id="traces-title"></b><button id="traces-close" class="link">✕</button></div>
+      <div id="traces-plot"></div>
+    </div>
+  </main>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/plotly/plotly-basic.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
