@@ -10,7 +10,7 @@ parallel on all cores; the user interface is a small Python library.
 The same core, compiled to WebAssembly, powers the **[web app](webapp/)**:
 earthquake scenarios on a map of Greece, computed in the web browser.
 
-![GRMOT web app](webapp/docs/results_light.png)
+![GRMOT web app](./images/webapp.png)
 
 **Contents:**
 [Installation](#installation) ·
@@ -227,8 +227,7 @@ surface down; only parts above the surface (depth < 0) are rejected.  A
 point exactly on an interface belongs to the layer below.  Because the
 source is a slip (displacement discontinuity), its seismic moment is
 `mu * slip * area` with the rigidity `mu = rho * beta^2` of the layer it is
-in; `fault.seismic_moment(sources)` computes it.  (GRMOT 1.x and 0.9 required
-all sources to be in the half-space.)
+in; `fault.seismic_moment(sources)` computes it.a
 
 ### Time axis
 
@@ -363,7 +362,7 @@ Without it the 0.9 convention is kept (UTM zone 34, origin 35.34 N,
 |---|---|
 | `lp(x, cutoff, fs, order=5, zero_phase=False)` | Butterworth low-pass (second-order sections) |
 | `hp(x, cutoff, fs, order=5, zero_phase=False)` | Butterworth high-pass |
-| `amp(x, d, fs=None)` | apply a frequency-dependent factor `d = {f_Hz: factor}` (linear interpolation, constant outside); without `fs` the largest key is taken as the Nyquist frequency (0.9 behaviour) |
+| `amp(x, d, fs=None)` | apply a frequency-dependent factor `d = {f_Hz: factor}` (linear interpolation, constant outside).|
 | `delay(x, fs, dt)` | delay by `dt` s (nearest sample), zero-filled |
 | `diff_signals(x1, x2, fs, dt=1.0, n=16)` | smallest L2 difference when either signal is delayed by 0...dt/2 |
 | `load_seis(filename)` | read a text file with `Acc`/`Vel`/`Dis` blocks and `-X` component headers into `{'X_Acc': array(n, 2), ...}` |
